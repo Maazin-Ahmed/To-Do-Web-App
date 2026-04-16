@@ -24,8 +24,8 @@ sudo systemctl start postgresql
 # 3. Create database and user
 echo ""
 echo "[3/5] Setting up database..."
-sudo -u postgres psql -tc "SELECT 1 FROM pg_user WHERE usename='postgres';" | grep -q 1 || \
-  sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres';"
+# Always set password (postgres user always exists after install)
+sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres';"
 sudo -u postgres psql -tc "SELECT 1 FROM pg_database WHERE datname='taskflow';" | grep -q 1 || \
   sudo -u postgres createdb taskflow
 
