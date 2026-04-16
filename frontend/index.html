@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Sign In</title>
+  <meta name="description" content="Sign in or create a TaskFlow account to manage your tasks with style." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+</head>
+<body class="auth-page">
+
+  <!-- Floating orbs background -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <div class="glass-strong auth-card animate-fadeInUp">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="auth-logo-icon">✅</div>
+      <h1>TaskFlow</h1>
+      <p>Organize your day, own your productivity</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs" role="tablist">
+      <div class="auth-tab active" id="tab-login" role="tab" aria-selected="true" onclick="switchTab('login')">Sign In</div>
+      <div class="auth-tab" id="tab-register" role="tab" aria-selected="false" onclick="switchTab('register')">Create Account</div>
+    </div>
+
+    <!-- Login Form -->
+    <form class="auth-form" id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-identifier">Email or Username</label>
+        <input
+          class="form-input"
+          type="text"
+          id="login-identifier"
+          name="identifier"
+          placeholder="Enter your email or username"
+          autocomplete="username"
+          required
+        />
+        <span class="form-error" id="login-identifier-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="login-password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+        <span class="form-error" id="login-password-error"></span>
+      </div>
+
+      <div id="login-general-error" class="form-error"></div>
+
+      <button class="btn btn-primary btn-lg btn-full" type="submit" id="login-submit-btn">
+        <span id="login-btn-text">Sign In</span>
+        <span id="login-spinner" class="spinner hidden"></span>
+      </button>
+
+      <p style="text-align:center; font-size:13px; color:var(--text-muted);">
+        Don't have an account?
+        <span style="color:var(--accent-purple-light); cursor:pointer; font-weight:500;" onclick="switchTab('register')">Create one</span>
+      </p>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form hidden" id="register-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="reg-username">Username</label>
+        <input
+          class="form-input"
+          type="text"
+          id="reg-username"
+          name="username"
+          placeholder="Choose a username"
+          autocomplete="username"
+          required
+        />
+        <span class="form-error" id="reg-username-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email</label>
+        <input
+          class="form-input"
+          type="email"
+          id="reg-email"
+          name="email"
+          placeholder="your@email.com"
+          autocomplete="email"
+          required
+        />
+        <span class="form-error" id="reg-email-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="reg-password"
+          name="password"
+          placeholder="At least 6 characters"
+          autocomplete="new-password"
+          required
+        />
+        <span class="form-error" id="reg-password-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-confirm">Confirm Password</label>
+        <input
+          class="form-input"
+          type="password"
+          id="reg-confirm"
+          name="confirm"
+          placeholder="Repeat your password"
+          autocomplete="new-password"
+          required
+        />
+        <span class="form-error" id="reg-confirm-error"></span>
+      </div>
+
+      <div id="reg-general-error" class="form-error"></div>
+
+      <button class="btn btn-primary btn-lg btn-full" type="submit" id="register-submit-btn">
+        <span id="register-btn-text">Create Account</span>
+        <span id="register-spinner" class="spinner hidden"></span>
+      </button>
+
+      <p style="text-align:center; font-size:13px; color:var(--text-muted);">
+        Already have an account?
+        <span style="color:var(--accent-purple-light); cursor:pointer; font-weight:500;" onclick="switchTab('login')">Sign in</span>
+      </p>
+    </form>
+
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
