@@ -42,6 +42,18 @@ def create_app(config_name=None):
     # Create tables and seed default data
     with app.app_context():
         from app import models
-        db.create_all()
+        try:
+            db.create_all()
+        except Exception as e:
+            print("\n" + "="*60)
+            print("❌  DATABASE CONNECTION FAILED")
+            print("="*60)
+            print(f"\nError: {e}")
+            print("\n👉  Fix: Run these commands in your terminal:")
+            print("    sudo -u postgres psql -c \"ALTER USER postgres WITH PASSWORD 'postgres';\"")
+            print("    sudo -u postgres createdb taskflow  # if db doesn't exist yet")
+            print("\n    Then restart the app: python run.py")
+            print("="*60 + "\n")
+            import sys; sys.exit(1)
 
     return app
