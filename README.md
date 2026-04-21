@@ -1,6 +1,6 @@
 # TaskFlow 📋
 
-A **premium full-stack To-Do web application** built for post-graduation coursework.
+A **premium full-stack To-Do web application** 
 
 ## Tech Stack
 
